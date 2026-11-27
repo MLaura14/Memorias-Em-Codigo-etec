@@ -1,0 +1,175 @@
+
+/* ==========================================
+   MEMÓRIAS EM CÓDIGO — INTERAÇÕES GLOBAIS
+   ========================================== */
+
+/* REVELAÇÃO AO DESCER A PÁGINA */
+
+.revelar-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(.2, .7, .2, 1),
+        filter 0.7s ease;
+    will-change: opacity, transform;
+}
+
+.revelar-scroll.visivel {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* ATRASO CONTROLADO DOS ELEMENTOS */
+
+.revelar-scroll[data-atraso="1"] {
+    transition-delay: 100ms;
+}
+
+.revelar-scroll[data-atraso="2"] {
+    transition-delay: 200ms;
+}
+
+.revelar-scroll[data-atraso="3"] {
+    transition-delay: 300ms;
+}
+
+/* CURSOR COM RASTRO DE LUZ */
+
+.cursor-luz,
+.cursor-rastro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition:
+        opacity 0.25s ease,
+        width 0.25s ease,
+        height 0.25s ease,
+        background 0.25s ease;
+}
+
+.cursor-luz {
+    width: 8px;
+    height: 8px;
+    background: #e5c8ff;
+    box-shadow:
+        0 0 8px #c084fc,
+        0 0 18px rgba(168, 85, 247, 0.85);
+}
+
+.cursor-rastro {
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(
+        circle,
+        rgba(192, 132, 252, 0.32) 0%,
+        rgba(139, 92, 246, 0.15) 45%,
+        transparent 75%
+    );
+    filter: blur(2px);
+}
+
+body.cursor-ativo .cursor-luz,
+body.cursor-ativo .cursor-rastro {
+    opacity: 1;
+}
+
+/* RESPOSTA DO CURSOR SOBRE ELEMENTOS INTERATIVOS */
+
+body.cursor-ativo .cursor-luz.cursor-interativo {
+    width: 13px;
+    height: 13px;
+    background: #ffffff;
+    box-shadow:
+        0 0 10px #d8b4fe,
+        0 0 25px rgba(168, 85, 247, 0.95);
+}
+
+body.cursor-ativo .cursor-rastro.cursor-interativo {
+    width: 38px;
+    height: 38px;
+}
+
+/* CARDS — MOVIMENTO E ILUMINAÇÃO */
+
+.card {
+    transition:
+        transform 0.38s cubic-bezier(.2, .7, .2, 1),
+        border-color 0.38s ease,
+        box-shadow 0.38s ease;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow:
+        0 18px 38px rgba(14, 8, 29, 0.32),
+        0 0 22px rgba(168, 85, 247, 0.16);
+}
+
+.card .imagem-card img {
+    transition: transform 0.55s cubic-bezier(.2, .7, .2, 1);
+}
+
+.card:hover .imagem-card img {
+    transform: scale(1.045);
+}
+
+/* BOTÕES E CAMPOS */
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* ACESSIBILIDADE: MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    .revelar-scroll,
+    .revelar-scroll.visivel,
+    .card,
+    .card:hover,
+    .card .imagem-card img,
+    button,
+    a {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .revelar-scroll {
+        opacity: 1;
+    }
+
+    .cursor-luz,
+    .cursor-rastro {
+        display: none !important;
+    }
+}
+
+/* CURSOR PERSONALIZADO SOMENTE EM DESKTOP COM MOUSE */
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-luz,
+    .cursor-rastro {
+        display: none !important;
+    }
+}

@@ -1,0 +1,229 @@
+[
+    {
+  "id":1,
+  "titulo":"Mercado Bem Viver",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Mercado.png",
+
+  "descricao":"Projeto de um supermercado desenvolvido em HTML, CSS e JavaScript...",
+
+  "descricaoCompleta":"Projeto de um supermercado desenvolvido em HTML, CSS e JavaScript elaboraodo no primeiro ano de ensino medio de DS na etec cidade tiradentes para aprendizado de programação.",
+
+  "link":"https://..."
+},
+
+ {
+  "id":2,
+  "titulo":"Velocidade Atemporal",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Carros.png",
+
+  "descricao":"Catálogo de carros clássicos, com os carros antigos que marcaram a história..",
+
+  "descricaoCompleta":"Catálogo de carros clássicos com os carros antigos que marcaram a história de todos em filmes ou séries.",
+
+  "link":"https://..."
+},
+
+ {
+  "id":3,
+  "titulo":"Lista de Filmes",
+
+  "curso":"INFO",
+
+  "ano":"2024",
+
+  "autores":"Fulaninho",
+
+  "imagem":"arquivos/Filmes.png",
+
+  "descricao":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para...",
+
+  "descricaoCompleta":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para sua análise pessoal e divertimento.",
+
+  "link":"https://..."
+},
+
+ {
+  "id":1,
+  "titulo":"Mercado Bem Viver",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Mercado.png",
+
+  "descricao":"Descrição curta do card.",
+
+  "descricaoCompleta":"Aqui fica toda a explicação do projeto...",
+
+  "link":"https://..."
+},
+
+ {
+  "id":2,
+  "titulo":"Velocidade Atemporal",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Carros.png",
+
+  "descricao":"Catálogo de carros clássicos, com os carros antigos que marcaram a história..",
+
+  "descricaoCompleta":"Catálogo de carros clássicos com os carros antigos que marcaram a história de todos em filmes ou séries.",
+
+  "link":"https://..."
+},
+
+ {
+  "id":3,
+  "titulo":"Lista de Filmes",
+
+  "curso":"INFO",
+
+  "ano":"2024",
+
+  "autores":"Fulaninho",
+
+  "imagem":"arquivos/Filmes.png",
+
+  "descricao":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para...",
+
+  "descricaoCompleta":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para sua análise pessoal e divertimento.",
+
+  "link":"https://..."
+},
+
+ {
+  "id":1,
+  "titulo":"Mercado Bem Viver",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Mercado.png",
+
+  "descricao":"Descrição curta do card.",
+
+  "descricaoCompleta":"Aqui fica toda a explicação do projeto...",
+
+  "link":"https://..."
+},
+
+ {
+  "id":2,
+  "titulo":"Velocidade Atemporal",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Carros.png",
+
+  "descricao":"Catálogo de carros clássicos, com os carros antigos que marcaram a história..",
+
+  "descricaoCompleta":"Catálogo de carros clássicos com os carros antigos que marcaram a história de todos em filmes ou séries.",
+
+  "link":"https://..."
+},
+
+ {
+  "id":3,
+  "titulo":"Lista de Filmes",
+
+  "curso":"INFO",
+
+  "ano":"2024",
+
+  "autores":"Fulaninho",
+
+  "imagem":"arquivos/Filmes.png",
+
+  "descricao":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para...",
+
+  "descricaoCompleta":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para sua análise pessoal e divertimento.",
+
+  "link":"https://..."
+},
+
+{
+  "id":1,
+  "titulo":"Mercado Bem Viver",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Mercado.png",
+
+  "descricao":"Descrição curta do card.",
+
+  "descricaoCompleta":"Aqui fica toda a explicação do projeto...",
+
+  "link":"https://..."
+},
+
+ {
+  "id":2,
+  "titulo":"Velocidade Atemporal",
+
+  "curso":"DS",
+
+  "ano":"2025",
+
+  "autores":"Beatriz e M. Laura",
+
+  "imagem":"arquivos/Carros.png",
+
+  "descricao":"Catálogo de carros clássicos, com os carros antigos que marcaram a história..",
+
+  "descricaoCompleta":"Catálogo de carros clássicos com os carros antigos que marcaram a história de todos em filmes ou séries.",
+
+  "link":"https://..."
+},
+
+ {
+  "id":3,
+  "titulo":"Lista de Filmes",
+
+  "curso":"INFO",
+
+  "ano":"2024",
+
+  "autores":"Fulaninho",
+
+  "imagem":"arquivos/Filmes.png",
+
+  "descricao":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para...",
+
+  "descricaoCompleta":"Conjunto de filmes famosos, do qual o desenvolvedor definiu como os seus favoritos para sua análise pessoal e divertimento.",
+
+  "link":"https://..."
+}
+]

@@ -1,0 +1,775 @@
+
+/* ==================================================
+   MODAL — MEMÓRIAS EM CÓDIGO
+   Neon cinematográfico • Vidro • Gradiente animado
+================================================== */
+
+#modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+/* ==================================================
+   OVERLAY COM ILUMINAÇÃO ANIMADA
+================================================== */
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 18%,
+            rgba(139, 92, 246, 0.25),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 88% 78%,
+            rgba(59, 130, 246, 0.23),
+            transparent 44%
+        ),
+        rgba(5, 5, 18, 0.84);
+
+    backdrop-filter: blur(19px);
+    -webkit-backdrop-filter: blur(19px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+/* Luzes flutuantes ao redor da janela */
+
+.modal-overlay::before,
+.modal-overlay::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    filter: blur(95px);
+
+    pointer-events: none;
+
+    animation: luzModal 7s ease-in-out infinite alternate;
+}
+
+.modal-overlay::before {
+    top: -120px;
+    left: -100px;
+
+    background: rgba(139, 92, 246, 0.38);
+}
+
+.modal-overlay::after {
+    right: -100px;
+    bottom: -130px;
+
+    background: rgba(59, 130, 246, 0.33);
+
+    animation-delay: -3.5s;
+}
+
+/* Estado aberto */
+
+.modal-overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ==================================================
+   JANELA PRINCIPAL
+================================================== */
+
+.modal-box {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+
+    width: min(920px, 95vw);
+    max-height: 92vh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border-radius: 29px;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(139, 92, 246, 0.24),
+            transparent 46%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(59, 130, 246, 0.17),
+            transparent 43%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(35, 24, 62, 0.98),
+            rgba(15, 16, 35, 0.99) 55%,
+            rgba(20, 25, 53, 0.98)
+        );
+
+    border: 1px solid transparent;
+
+    background-clip: padding-box;
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(139, 92, 246, 0.24),
+        0 0 65px rgba(82, 109, 255, 0.17),
+        inset 0 1px 0 rgba(255, 255, 255, 0.11);
+
+    transform: translateY(45px) scale(0.91);
+    opacity: 0;
+
+    transition:
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.4s ease;
+
+    scrollbar-width: thin;
+    scrollbar-color: #9875ed rgba(255, 255, 255, 0.04);
+}
+
+/* Borda neon em gradiente */
+
+.modal-box::before {
+    content: "";
+
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+
+    padding: 1.5px;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        125deg,
+        #c4a7ff,
+        #8155f6,
+        #536fff,
+        #64caff,
+        #a855f7,
+        #c4a7ff
+    );
+
+    background-size: 300% 300%;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+
+    animation: bordaNeonModal 7s linear infinite;
+}
+
+/* Brilho ambiente dentro da janela */
+
+.modal-box::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+
+    width: 70%;
+    height: 250px;
+
+    background: radial-gradient(
+        ellipse at top right,
+        rgba(129, 85, 246, 0.18),
+        transparent 72%
+    );
+
+    pointer-events: none;
+}
+
+/* Entrada */
+
+.modal-overlay.ativo .modal-box {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* ==================================================
+   BOTÃO FECHAR
+================================================== */
+
+.fechar-modal {
+    position: absolute;
+    z-index: 20;
+
+    top: 18px;
+    right: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    background: rgba(14, 12, 33, 0.76);
+    border: 1px solid rgba(196, 181, 253, 0.48);
+
+    color: #ffffff;
+    font-size: 1.15rem;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.17),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.fechar-modal:hover {
+    transform: rotate(90deg) scale(1.08);
+
+    background: linear-gradient(
+        135deg,
+        #934df0,
+        #536dff
+    );
+
+    border-color: #d8c8ff;
+
+    box-shadow:
+        0 0 20px rgba(168, 85, 247, 0.5),
+        0 0 38px rgba(82, 109, 255, 0.25);
+}
+
+/* ==================================================
+   IMAGEM DE CAPA
+================================================== */
+
+#modal-imagem {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 340px;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #17132b;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+/* ==================================================
+   CONTEÚDO DO MODAL
+================================================== */
+
+.modal-conteudo {
+    position: relative;
+    z-index: 2;
+
+    padding: 35px 40px 40px;
+}
+
+/* Entrada escalonada do conteúdo */
+
+.modal-overlay.ativo .modal-tags {
+    animation: conteudoModalEntrada 0.55s 0.10s both;
+}
+
+.modal-overlay.ativo #modal-titulo {
+    animation: conteudoModalEntrada 0.55s 0.16s both;
+}
+
+.modal-overlay.ativo #modal-descricao {
+    animation: conteudoModalEntrada 0.55s 0.22s both;
+}
+
+.modal-overlay.ativo .modal-autor {
+    animation: conteudoModalEntrada 0.55s 0.28s both;
+}
+
+.modal-overlay.ativo .btn-modal {
+    animation: conteudoModalEntrada 0.55s 0.34s both;
+}
+
+/* ==================================================
+   TAGS COLORIDAS
+================================================== */
+
+.modal-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 23px;
+}
+
+.modal-tags span {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 9px 16px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        115deg,
+        rgba(168, 85, 247, 0.24),
+        rgba(79, 109, 255, 0.23)
+    );
+
+    border: 1px solid rgba(192, 170, 255, 0.42);
+
+    color: #e8ddff;
+
+    font-size: 0.81rem;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.modal-tags span:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        115deg,
+        rgba(168, 85, 247, 0.4),
+        rgba(79, 109, 255, 0.38)
+    );
+
+    box-shadow:
+        0 0 23px rgba(139, 92, 246, 0.23);
+}
+
+/* ==================================================
+   TÍTULO
+================================================== */
+
+#modal-titulo {
+    margin: 0 0 20px;
+
+    color: #ffffff;
+
+    font-size: clamp(1.8rem, 4vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+
+    background: linear-gradient(
+        100deg,
+        #ffffff 0%,
+        #e2d2ff 30%,
+        #b4a0ff 55%,
+        #90b8ff 80%,
+        #ffffff 100%
+    );
+
+    background-size: 220% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: tituloNeonModal 7s linear infinite;
+}
+
+/* ==================================================
+   DESCRIÇÃO
+================================================== */
+
+#modal-descricao {
+    margin: 0;
+
+    color: #d2d3e8;
+
+    font-size: 1rem;
+    line-height: 1.9;
+    font-weight: 400;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   AUTORES
+================================================== */
+
+.modal-autor {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 27px;
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(167, 139, 250, 0.25);
+
+    color: #d1cce8;
+
+    font-size: 0.93rem;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.modal-autor i {
+    flex-shrink: 0;
+
+    color: #c4a7ff;
+
+    filter: drop-shadow(
+        0 0 9px rgba(167, 139, 250, 0.7)
+    );
+}
+
+/* ==================================================
+   BOTÃO DE ACESSO
+================================================== */
+
+.btn-modal {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 32px;
+    padding: 17px 32px;
+
+    overflow: hidden;
+
+    border-radius: 50px;
+    border: 1px solid rgba(221, 210, 255, 0.48);
+
+    background: linear-gradient(
+        110deg,
+        #8744d6 0%,
+        #6d50e8 38%,
+        #526dff 72%,
+        #438fe9 100%
+    );
+
+    background-size: 200% 100%;
+
+    color: #ffffff;
+
+    font-size: 0.96rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+
+    box-shadow:
+        0 10px 30px rgba(112, 76, 229, 0.35),
+        0 0 25px rgba(82, 109, 255, 0.17),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        filter 0.35s ease,
+        background-position 0.45s ease;
+}
+
+/* Reflexo de vidro */
+
+.btn-modal::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+    top: -20%;
+    left: -120%;
+
+    width: 75%;
+    height: 140%;
+
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255, 255, 255, 0.34),
+        transparent
+    );
+
+    transform: skewX(-22deg);
+
+    transition: left 0.7s ease;
+}
+
+.btn-modal:hover {
+    transform: translateY(-4px) scale(1.025);
+
+    filter: brightness(1.12);
+
+    background-position: 100% center;
+
+    box-shadow:
+        0 15px 38px rgba(112, 76, 229, 0.43),
+        0 0 30px rgba(82, 109, 255, 0.32),
+        0 0 55px rgba(139, 92, 246, 0.19),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-modal:hover::before {
+    left: 150%;
+}
+
+.btn-modal:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+/* ==================================================
+   SCROLLBAR
+================================================== */
+
+.modal-box::-webkit-scrollbar {
+    width: 7px;
+}
+
+.modal-box::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.modal-box::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+
+    background: linear-gradient(
+        180deg,
+        #b07aff,
+        #7553e8,
+        #4d83ff
+    );
+}
+
+.modal-box::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        #d0a8ff,
+        #8c7aff,
+        #75b4ff
+    );
+}
+
+/* ==================================================
+   ANIMAÇÕES
+================================================== */
+
+@keyframes bordaNeonModal {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes luzModal {
+    from {
+        transform: translate3d(-12px, -8px, 0) scale(0.92);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: translate3d(35px, 25px, 0) scale(1.12);
+        opacity: 1;
+    }
+}
+
+@keyframes tituloNeonModal {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 220% center;
+    }
+}
+
+@keyframes conteudoModalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 17px;
+    }
+
+    .modal-box {
+        width: 100%;
+        max-height: 93vh;
+        border-radius: 23px;
+    }
+
+    #modal-imagem {
+        height: 245px;
+    }
+
+    .modal-conteudo {
+        padding: 27px;
+    }
+
+    .fechar-modal {
+        top: 12px;
+        right: 12px;
+
+        width: 42px;
+        height: 42px;
+    }
+
+    #modal-titulo {
+        font-size: clamp(1.7rem, 5vw, 2.2rem);
+    }
+
+    #modal-descricao {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .btn-modal {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-box {
+        max-height: 95vh;
+        border-radius: 19px;
+    }
+
+    #modal-imagem {
+        height: 190px;
+    }
+
+    .modal-conteudo {
+        padding: 22px 19px 25px;
+    }
+
+    .modal-tags {
+        gap: 8px;
+        margin-bottom: 19px;
+    }
+
+    .modal-tags span {
+        padding: 7px 11px;
+        font-size: 0.74rem;
+    }
+
+    #modal-titulo {
+        font-size: 1.65rem;
+        letter-spacing: -0.4px;
+    }
+
+    #modal-descricao {
+        font-size: 0.91rem;
+        line-height: 1.8;
+    }
+
+    .modal-autor {
+        margin-top: 22px;
+        padding-top: 18px;
+    }
+
+    .btn-modal {
+        margin-top: 25px;
+        padding: 15px 20px;
+    }
+}
+
+/* ==================================================
+   ACESSIBILIDADE
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay::before,
+    .modal-overlay::after,
+    .modal-box::before,
+    #modal-titulo,
+    .modal-overlay.ativo .modal-tags,
+    .modal-overlay.ativo #modal-titulo,
+    .modal-overlay.ativo #modal-descricao,
+    .modal-overlay.ativo .modal-autor,
+    .modal-overlay.ativo .btn-modal {
+        animation: none;
+    }
+
+    .modal-overlay,
+    .modal-box,
+    .fechar-modal,
+    .btn-modal,
+    .btn-modal::before {
+        transition: none;
+    }
+}

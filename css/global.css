@@ -1,0 +1,438 @@
+
+/* =========================
+   GOOGLE FONTS
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   IDENTIDADE VISUAL
+========================= */
+
+:root {
+    /* Roxos */
+
+    --roxo: #502B77;
+    --roxo-claro: #8B5CF6;
+    --roxo-escuro: #24143D;
+    --violeta: #A78BFA;
+
+    /* Azuis */
+
+    --azul: #7283FF;
+    --azul-eletrico: #526DFF;
+    --azul-claro: #8CB4FF;
+    --ciano: #62D8FF;
+
+    /* Neutros */
+
+    --branco: #FFFFFF;
+    --cinza: #B9C1D5;
+    --texto: #F4F4FF;
+    --texto-suave: #929BB5;
+
+    /* Fundos */
+
+    --bg1: #302052;
+    --bg2: #211839;
+    --bg3: #171528;
+    --bg4: #0B0D18;
+
+    --bg: #0B0D18;
+    --preto-1: #090B13;
+    --preto-2: #111426;
+    --preto-3: #191D35;
+
+    /* Glassmorphism */
+
+    --glass: rgba(255, 255, 255, 0.055);
+    --glass-hover: rgba(139, 92, 246, 0.11);
+
+    --borda: rgba(255, 255, 255, 0.10);
+    --borda-roxa: rgba(167, 139, 250, 0.28);
+    --borda-azul: rgba(114, 131, 255, 0.30);
+
+    /* Luzes */
+
+    --glow-roxo: rgba(139, 92, 246, 0.20);
+    --glow-azul: rgba(82, 109, 255, 0.19);
+    --glow-ciano: rgba(98, 216, 255, 0.10);
+
+    /* Sombras */
+
+    --sombra-roxa: 0 0 35px rgba(139, 92, 246, 0.22);
+    --sombra-azul: 0 0 30px rgba(82, 109, 255, 0.20);
+
+    --sombra-card:
+        0 18px 45px rgba(0, 0, 0, 0.24);
+
+    --sombra-card-hover:
+        0 28px 65px rgba(0, 0, 0, 0.38),
+        0 0 28px rgba(114, 131, 255, 0.13);
+
+    /* Bordas arredondadas */
+
+    --radius: 25px;
+    --radius-card: 20px;
+    --radius-btn: 40px;
+
+    /* Transições */
+
+    --transition: 0.35s ease;
+    --transition-suave: 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+
+/* =========================
+   HTML
+========================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family: 'Montserrat', sans-serif;
+    color: var(--texto);
+
+    background-color: var(--bg);
+
+    background-image:
+        radial-gradient(
+            ellipse at 12% 18%,
+            rgba(105, 65, 180, 0.18),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 88% 35%,
+            rgba(66, 94, 220, 0.14),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(103, 62, 160, 0.09),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            #111020 0%,
+            #0C1020 48%,
+            #111024 100%
+        );
+
+    background-attachment: fixed;
+}
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+section {
+    position: relative;
+    width: 100%;
+    padding: 90px 8%;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   TÍTULOS
+========================= */
+
+h1,
+h2,
+h3 {
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 2.7rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+
+/* =========================
+   TEXTOS
+========================= */
+
+p {
+    color: var(--cinza);
+    line-height: 1.75;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================
+   BOTÕES
+========================= */
+
+button {
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--ciano);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   CAMPOS DE TEXTO
+========================= */
+
+input,
+textarea,
+select {
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/* =========================
+   IMAGENS
+========================= */
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================
+   LISTAS
+========================= */
+
+ul {
+    list-style: none;
+}
+
+
+/* =========================
+   SELEÇÃO DE TEXTO
+========================= */
+
+::selection {
+    color: #FFFFFF;
+    background: #6551BD;
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B0D18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #8B5CF6,
+        #526DFF
+    );
+
+    border: 2px solid #0B0D18;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        #A78BFA,
+        #62D8FF
+    );
+}
+
+
+/* =========================
+   LUZ DECORATIVA
+========================= */
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: rgba(114, 131, 255, 0.14);
+    filter: blur(120px);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 992px) {
+    h1 {
+        font-size: 3rem;
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    section {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 72px;
+    }
+
+    section {
+        padding: 65px 5%;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.1rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+}
+
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

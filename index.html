@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memórias em Código</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/banner.css">
+    <link rel="stylesheet" href="css/destaque.css">
+    <link rel="stylesheet" href="css/pesquisa.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animacoes.css">
+    <link rel="stylesheet" href="css/responsivo.css">
+    <link rel="stylesheet" href="css/ds.css">
+    <link rel="stylesheet" href="css/interacoes.css">
+    <link rel="stylesheet" href="css/ds-interacoes.css">
+    <link rel="stylesheet" href="css/info.css">
+    <link rel="stylesheet" href="css/info-interacoes.css">
+    
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ====================================== -->
+    <!-- NAVBAR -->
+    <!-- ====================================== -->
+
+   <header id="navbar">
+
+    <div class="container navbar-container">
+
+        <a href="#" class="logo">
+
+            <img src="arquivos/Memórias em Código logo canva.png" alt="Memórias em Código">
+             
+            <div class="logo-texto">
+
+        <h1>Memórias em Código</h1>
+
+        <span>Repositório Oficial</span>
+
+    </div>
+
+
+        </a>
+
+        <nav class="menu">
+
+            <ul>
+
+                <li><a href="#sobre">Sobre Nós</a></li>
+
+            </ul>
+
+        </nav>
+
+        <button id="menu-mobile">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+    <!-- ====================================== -->
+    <!-- BANNER -->
+    <!-- ====================================== -->
+
+    <section id="banner">
+
+    <img src="arquivos/banner repositório Ds e Info (redimensionado).png" alt="Banner Memórias em Código">
+
+</section>
+
+    <!-- ====================================== -->
+    <!-- PROJETOS EM DESTAQUE -->
+    <!-- ====================================== -->
+
+    <section id="destaque">
+
+    <div class="container">
+
+     <div class="topo-destaque">
+
+    <div>
+
+        <h2>
+
+            <i class="fa-regular fa-star"></i>
+
+            Projetos em Destaque
+
+        </h2>
+
+        <p>
+            Conheça alguns dos melhores projetos desenvolvidos pelos alunos dos cursos
+            Desenvolvimento de Sistemas e Informática para Internet.
+        </p>
+
+    </div>
+
+    <button class="btn-ver-todos">
+
+        Ver Todos
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+</div>
+
+        <div class="cards-destaque">
+
+            <div id="cards-container"></div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- ====================================== -->
+    <!-- PESQUISA -->
+    <!-- ====================================== -->
+
+    <section id="pesquisa">
+        
+ <div class="container">
+
+        <div class="barra-pesquisa">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="campo-pesquisa"
+                placeholder="Pesquisar projetos..."
+            >
+
+            <span class="exemplo">
+                Ex: Mercado, Quiz, Java...
+            </span>
+
+            <span id="contador-projetos">
+
+                0 projetos
+
+            </span>
+
+        </div>
+
+    </div>
+
+    </section>
+
+    </section>
+
+
+   <!-- ==================================================
+     DESENVOLVIMENTO DE SISTEMAS
+     PORTFÓLIO COM IDENTIDADE ROXA
+     ================================================== -->
+
+<section id="ds">
+    <div class="container">
+
+        <!-- Cabeçalho do curso -->
+        <div class="topo-curso">
+
+            <div class="curso-info">
+
+                <!-- Espaço reservado para a futura logo de DS -->
+               <div class="logo-curso ds-logo-reservada">
+                <img
+                    src="arquivos/logo-ds.png"
+                    alt="Logo de Desenvolvimento de Sistemas"
+                    onerror="this.style.display='none';"
+                >
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+</div>
+
+                <div class="ds-identidade">
+
+                    <span class="ds-selo">
+                        <i class="fa-solid fa-code"></i>
+                        Portfólio acadêmico
+                    </span>
+
+                    <h2>
+                        Desenvolvimento
+                        <span>de Sistemas</span>
+                    </h2>
+
+                    <p>
+                        Ideias que viram projetos, projetos que viram
+                        experiências. Explore a trajetória dos alunos,
+                        conheça as soluções desenvolvidas e descubra
+                        o que é possível criar com tecnologia.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Indicadores atualizados pelo JavaScript -->
+        <div class="ds-estatisticas">
+
+            <article class="ds-stat">
+                <div class="ds-stat-icone">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+
+                <div>
+                    <strong id="dsTotalProjetos">0</strong>
+                    <span>Projetos no portfólio</span>
+                </div>
+            </article>
+
+            <article class="ds-stat">
+                <div class="ds-stat-icone">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <div>
+                    <strong id="dsTotalAnos">0</strong>
+                    <span>Anos de projetos</span>
+                </div>
+            </article>
+
+            <article class="ds-stat">
+                <div class="ds-stat-icone">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <strong id="dsTotalCategorias">0</strong>
+                    <span>Categorias de projetos</span>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Introdução à galeria -->
+        <div class="ds-galeria-cabecalho">
+
+            <div>
+                <span class="ds-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    Projetos em destaque
+                </span>
+
+                <h3>Uma ideia de cada vez. Um mundo de possibilidades.</h3>
+
+                <p>
+                    Escolha um ano para explorar os projetos daquela turma.
+                    Depois, refine a busca por categoria ou pelo nome
+                    do projeto.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Área de filtros -->
+        <div class="ds-filtros">
+
+            <div class="ds-filtros-topo">
+
+                <h4 class="ds-filtros-titulo">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Explore por ano
+                </h4>
+
+                <span class="ds-filtros-ajuda">
+                    O ano é o filtro principal
+                </span>
+
+            </div>
+
+            <!-- Os botões dos anos serão criados pelo JavaScript -->
+            <div
+                class="ds-anos"
+                id="dsFiltroAnos"
+                aria-label="Filtrar projetos por ano"
+            ></div>
+
+            <div class="ds-filtros-secundarios">
+
+                <label class="ds-busca">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="dsBuscaProjeto"
+                        placeholder="Buscar projeto pelo nome..."
+                        aria-label="Buscar projeto de Desenvolvimento de Sistemas"
+                    >
+                </label>
+
+                <select
+                    class="ds-categoria-select"
+                    id="dsFiltroCategoria"
+                    aria-label="Filtrar por categoria"
+                >
+                    <option value="Todas">Todas as categorias</option>
+                </select>
+
+                <button
+                    type="button"
+                    class="ds-limpar-filtros"
+                    id="dsLimparFiltros"
+                >
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Limpar filtros
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Informações dos resultados -->
+        <div class="ds-resultados-info">
+
+            <span id="dsTextoResultados">
+                Carregando projetos...
+            </span>
+
+            <span class="ds-indicador-ativo" id="dsFiltroAtual">
+                Todos os anos
+            </span>
+
+        </div>
+
+        <!-- Cards de DS -->
+        <div id="cards-ds"></div>
+
+        <!-- Rodapé da galeria -->
+        <div class="rodape-curso">
+
+            <span class="contador">
+                <span id="contadorDS">0</span>
+                projetos encontrados
+            </span>
+
+            <button
+                type="button"
+                class="btn-ver-ds"
+                id="dsVerTodos"
+            >
+                Ver todos os projetos
+                <i class="fa-solid fa-arrow-down"></i>
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+   
+<!-- ====================================== -->
+<!-- INFORMÁTICA PARA INTERNET -->
+<!-- ====================================== -->
+
+<section id="ii">
+    <div class="container">
+
+        <!-- Cabeçalho do curso -->
+        <div class="topo-curso">
+
+            <div class="curso-info">
+
+                <!-- Espaço reservado para a futura logo de II -->
+                <div class="logo-curso ii-logo-reservada">
+                    <img
+                        src="arquivos/logo-ii.png"
+                        alt="Logo de Informática para Internet"
+                        onerror="this.style.display='none';"
+                    >
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                </div>
+
+                <div class="ds-identidade">
+
+                    <span class="ds-selo">
+                        <i class="fa-solid fa-globe"></i>
+                        Portfólio acadêmico
+                    </span>
+
+                    <h2>
+                        Informática
+                        <span>para Internet</span>
+                    </h2>
+
+                    <p>
+                        Criatividade que ganha forma, tecnologia que
+                        conecta pessoas. Explore a trajetória dos alunos,
+                        conheça os sites, aplicações e experiências
+                        digitais desenvolvidas e descubra como transformar
+                        ideias em soluções para o mundo conectado.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Indicadores atualizados pelo JavaScript -->
+        <div class="ds-estatisticas">
+
+            <article class="ds-stat">
+                <div class="ds-stat-icone">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+
+                <div>
+                    <strong id="dsTotalProjetos">0</strong>
+                    <span>Projetos no portfólio</span>
+                </div>
+            </article>
+
+            <article class="ds-stat">
+                <div class="ds-stat-icone">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <div>
+                    <strong id="dsTotalAnos">0</strong>
+                    <span>Anos de projetos</span>
+                </div>
+            </article>
+
+            <article class="ds-stat">
+                <div class="ds-stat-icone">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <strong id="dsTotalCategorias">0</strong>
+                    <span>Categorias de projetos</span>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Introdução à galeria -->
+        <div class="ds-galeria-cabecalho">
+
+            <div>
+                <span class="ds-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    Projetos em destaque
+                </span>
+
+                <h3>Conectando ideias. Construindo experiências digitais.</h3>
+
+                <p>
+                    Escolha um ano para explorar os projetos daquela turma.
+                    Depois, refine a busca por categoria ou pelo nome
+                    do projeto.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Área de filtros -->
+        <div class="ds-filtros">
+
+            <div class="ds-filtros-topo">
+
+                <h4 class="ds-filtros-titulo">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Explore por ano
+                </h4>
+
+                <span class="ds-filtros-ajuda">
+                    O ano é o filtro principal
+                </span>
+
+            </div>
+
+            <!-- Os botões dos anos serão criados pelo JavaScript -->
+            <div
+                class="ds-anos"
+                id="dsFiltroAnos"
+                aria-label="Filtrar projetos por ano"
+            ></div>
+
+            <div class="ds-filtros-secundarios">
+
+                <label class="ds-busca">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="dsBuscaProjeto"
+                        placeholder="Buscar site ou projeto pelo nome..."
+                        aria-label="Buscar projeto de Informática para Internet"
+                    >
+                </label>
+
+                <select
+                    class="ds-categoria-select"
+                    id="dsFiltroCategoria"
+                    aria-label="Filtrar por categoria"
+                >
+                    <option value="Todas">Todas as categorias</option>
+                </select>
+
+                <button
+                    type="button"
+                    class="ds-limpar-filtros"
+                    id="dsLimparFiltros"
+                >
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Limpar filtros
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Informações dos resultados -->
+        <div class="ds-resultados-info">
+
+            <span
+                id="dsTextoResultados"
+                aria-live="polite"
+            >
+                Carregando projetos...
+            </span>
+
+            <span
+                class="ds-indicador-ativo"
+                id="dsFiltroAtual"
+            >
+                Todos os anos
+            </span>
+
+        </div>
+
+        <!-- Cards de Informática para Internet -->
+        <div id="cards-ds"></div>
+
+        <!-- Rodapé da galeria -->
+        <div class="rodape-curso">
+
+            <span class="contador">
+                <span id="contadorDS">0</span>
+                projetos encontrados
+            </span>
+
+            <button
+                type="button"
+                class="btn-ver-ds"
+                id="dsVerTodos"
+            >
+                Ver todos os projetos
+                <i class="fa-solid fa-arrow-down"></i>
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+    <!-- ====================================== -->
+    <!-- MODAL DOS PROJETOS -->
+    <!-- ====================================== -->
+
+    <section id="modal">
+
+       <div class="modal-overlay">
+
+        <div class="modal-box">
+
+            <button class="fechar-modal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <img id="modal-imagem">
+
+            <div class="modal-conteudo">
+
+                <div class="modal-tags">
+
+                    <span id="modal-curso"></span>
+
+                    <span id="modal-ano"></span>
+
+                </div>
+
+                <h2 id="modal-titulo"></h2>
+
+                <p id="modal-descricao"></p>
+
+                <div class="modal-autor">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span id="modal-autores"></span>
+
+                </div>
+
+                <a id="modal-link"
+                   target="_blank"
+                   class="btn-modal">
+
+                   Visualizar Projeto
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- FOOTER -->
+    <!-- ====================================== -->
+<footer id="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-marca">
+            <div class="footer-logo">
+                <img src="arquivos/Memórias em Código logo canva.png" alt="Memórias em Código">
+                <div>
+                    <h2>Memórias em Código</h2>
+                    <span>Repositório Oficial</span>
+                </div>
+            </div>
+
+            <p>
+                Conectando conhecimentos, projetos e experiências
+                construídas pelos estudantes de Desenvolvimento de
+                Sistemas e Informática para Internet.
+            </p>
+        </div>
+
+        <div class="footer-coluna">
+            <h3>Navegação</h3>
+            <div class="footer-links">
+                <a href="#inicio">Início</a>
+                <a href="#ds">Desenvolvimento de Sistemas</a>
+                <a href="#ii">Informática para Internet</a>
+            </div>
+        </div>
+
+        <div class="footer-coluna">
+            <h3>Nosso projeto</h3>
+            <div class="footer-links">
+                <a href="#sobre">Sobre o repositório</a>
+                <a href="#projetos">Projetos acadêmicos</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 <strong>Memórias em Código</strong>.
+            Todos os direitos reservados.
+        </p>
+
+        <div class="footer-creditos">
+            Desenvolvido por estudantes da ETEC.
+        </div>
+    </div>
+
+</footer>
+
+
+    <!-- ====================================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ====================================== -->
+
+   
+    <script src="js/jsonLoader.js"></script>
+    <script src="js/pesquisa.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/anos.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/ds.js"></script>
+    <script src="js/animacoes.js"></script>
+    <script src="js/info.js"></script>
+
+</body>
+
+</html>

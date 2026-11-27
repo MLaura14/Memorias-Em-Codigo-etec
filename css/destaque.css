@@ -1,0 +1,485 @@
+
+/* ==================================================
+   PROJETOS EM DESTAQUE
+   Visual: glassmorphism + gradiente roxo e azul
+================================================== */
+
+#destaque {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: 70px;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 15%,
+            rgba(97,58,150,.92),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 90% 75%,
+            rgba(76, 115, 255, 0.356),
+            transparent 38%
+        ),
+        linear-gradient(
+            180deg,
+            #211532 0%,
+            #1d1731 48%,
+            #151738 100%
+        );
+}
+
+/* ==================================================
+   ILUMINAÇÃO DECORATIVA DO FUNDO
+================================================== */
+
+#destaque::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -280px;
+    left: -240px;
+
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+
+    background: #8156d9;
+    filter: blur(220px);
+    opacity: 0.19;
+
+    pointer-events: none;
+}
+
+#destaque::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -200px;
+    bottom: -280px;
+
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+
+    background: #526dff;
+    filter: blur(210px);
+    opacity: 0.16;
+
+    pointer-events: none;
+}
+
+/* ==================================================
+   CONTEÚDO PRINCIPAL
+================================================== */
+
+#destaque .container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* ==================================================
+   CABEÇALHO DA SEÇÃO
+================================================== */
+
+.topo-destaque {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 35px;
+    margin-bottom: 55px;
+}
+
+.titulo-destaque {
+    position: relative;
+    max-width: 760px;
+}
+
+/* ==================================================
+   ETIQUETA DA SEÇÃO
+================================================== */
+
+.tag-destaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 19px;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(139, 92, 246, 0.13),
+        rgba(82, 109, 255, 0.09)
+    );
+
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    color: #b8a2ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+
+    box-shadow:
+        0 0 25px rgba(114, 83, 190, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.tag-destaque:hover {
+    transform: translateY(-2px);
+    border-color: rgba(140, 180, 255, 0.5);
+
+    box-shadow:
+        0 0 25px rgba(82, 109, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* ==================================================
+   TÍTULO COM GRADIENTE ANIMADO
+================================================== */
+
+.titulo-destaque h2,
+.topo-destaque h2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 25px;
+    margin-bottom: 18px;
+
+    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.3px;
+}
+
+/* Ícone de estrela */
+
+.topo-destaque h2 i {
+    flex-shrink: 0;
+
+    color: #a78bfa;
+    font-size: 0.72em;
+
+    filter: drop-shadow(0 0 9px rgba(139, 92, 246, 0.65));
+
+    animation: estrelaDestaque 3s ease-in-out infinite;
+}
+
+/* Gradiente no texto do título */
+
+.titulo-destaque h2,
+.topo-destaque h2 {
+    background: linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #d8c8ff 20%,
+        #a78bfa 42%,
+        #7da6ff 64%,
+        #c2b4ff 82%,
+        #ffffff 100%
+    );
+
+    background-size: 250% auto;
+    background-position: 0% center;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradienteTituloDestaque 8s linear infinite;
+}
+
+/* Mantém o ícone colorido mesmo com o gradiente do título */
+
+.topo-destaque h2 i {
+    -webkit-text-fill-color: #a78bfa;
+}
+
+/* ==================================================
+   DESCRIÇÃO
+================================================== */
+
+.titulo-destaque p,
+.topo-destaque p {
+    max-width: 720px;
+
+    margin-top: 14px;
+
+    color: #c1c5d8;
+    font-size: 1rem;
+    line-height: 1.85;
+    font-weight: 400;
+}
+
+/* ==================================================
+   BOTÃO VER TODOS
+================================================== */
+
+.btn-ver-todos {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    padding: 15px 25px;
+    border-radius: 50px;
+
+    color: #e0e4ff;
+    font-size: 0.94rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+
+    background: linear-gradient(
+        120deg,
+        rgba(139, 92, 246, 0.13),
+        rgba(82, 109, 255, 0.10)
+    );
+
+    border: 1px solid rgba(167, 139, 250, 0.27);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 8px 25px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn-ver-todos:hover {
+    transform: translateY(-4px);
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        120deg,
+        rgba(139, 92, 246, 0.30),
+        rgba(82, 109, 255, 0.25)
+    );
+
+    border-color: rgba(167, 139, 250, 0.60);
+
+    box-shadow:
+        0 0 28px rgba(139, 92, 246, 0.18),
+        0 0 45px rgba(82, 109, 255, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-ver-todos:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.btn-ver-todos i {
+    transition: transform 0.3s ease;
+}
+
+.btn-ver-todos:hover i {
+    transform: translateX(4px);
+}
+
+/* ==================================================
+   ÁREA DOS CARDS EM DESTAQUE
+================================================== */
+
+.cards-destaque {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Evita que o brilho decorativo interfira nos cliques */
+
+#destaque::before,
+#destaque::after {
+    pointer-events: none;
+}
+
+/* ==================================================
+   ANIMAÇÕES
+================================================== */
+
+@keyframes gradienteTituloDestaque {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 250% center;
+    }
+}
+
+@keyframes estrelaDestaque {
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 7px rgba(139, 92, 246, 0.45));
+    }
+
+    50% {
+        transform: scale(1.12);
+        filter: drop-shadow(0 0 13px rgba(114, 131, 255, 0.8));
+    }
+}
+
+/* ==================================================
+   ACESSIBILIDADE
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .titulo-destaque h2,
+    .topo-destaque h2,
+    .topo-destaque h2 i {
+        animation: none;
+    }
+
+    .btn-ver-todos,
+    .tag-destaque,
+    .btn-ver-todos i {
+        transition: none;
+    }
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 900px) {
+    #destaque {
+        padding-top: 60px;
+    }
+
+    .topo-destaque {
+        align-items: flex-start;
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .titulo-destaque {
+        max-width: 100%;
+    }
+
+    .titulo-destaque h2,
+    .topo-destaque h2 {
+        font-size: clamp(2rem, 5.5vw, 2.8rem);
+        letter-spacing: -0.8px;
+    }
+}
+
+@media (max-width: 600px) {
+    #destaque {
+        padding-top: 45px;
+    }
+
+    .topo-destaque {
+        gap: 24px;
+        margin-bottom: 32px;
+    }
+
+    .tag-destaque {
+        padding: 9px 15px;
+        font-size: 0.82rem;
+    }
+
+    .titulo-destaque h2,
+    .topo-destaque h2 {
+        gap: 9px;
+        margin-top: 20px;
+        margin-bottom: 14px;
+
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+        line-height: 1.2;
+        letter-spacing: -0.7px;
+    }
+
+    .titulo-destaque p,
+    .topo-destaque p {
+        font-size: 0.94rem;
+        line-height: 1.75;
+    }
+
+    .btn-ver-todos {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    #destaque::before {
+        width: 450px;
+        height: 450px;
+        filter: blur(160px);
+    }
+
+    #destaque::after {
+        width: 400px;
+        height: 400px;
+        filter: blur(150px);
+    }
+}
+
+
+/* ==========================================
+   TRANSIÇÃO SUAVE: DESTAQUE → DS
+   Preserva o background original de destaque
+   ========================================== */
+
+
+/* TRANSIÇÃO SUAVE DO DESTAQUE PARA DS */
+
+#destaque {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#destaque .container {
+    position: relative;
+    z-index: 1;
+}
+
+#destaque::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -1px;
+
+    width: 100%;
+    height: 210px;
+
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(84, 33, 125, 0.12) 30%,
+        rgba(84, 33, 125, 0.30) 65%,
+        #241633 100%
+    );
+
+    border-radius: 0;
+    filter: none;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+

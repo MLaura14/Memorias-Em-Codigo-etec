@@ -1,0 +1,266 @@
+/*==================================================
+                    NAVBAR
+==================================================*/
+
+#navbar{
+
+    background-size:250% 250%;
+
+    animation:
+
+    navbarEntrada 1s ease,
+
+    gradientNav 12s ease infinite;
+
+}
+
+@keyframes navbarEntrada{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-80px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*===============================================*/
+
+#navbar::before{
+
+    animation: glowNav 4s infinite;
+
+}
+
+@keyframes glowNav{
+
+    0%{
+
+        opacity:.5;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.5;
+
+    }
+
+}
+
+/*===============================================*/
+
+.logo img{
+
+    animation: logoFloat 5s ease-in-out infinite;
+
+}
+
+@keyframes logoFloat{
+
+    0%{
+
+        transform:translateY(0) scale(1);
+
+    }
+
+    50%{
+
+        transform:translateY(-4px) scale(1.03);
+
+    }
+
+    100%{
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes gradientNav{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+/*==================================================
+                BANNER
+==================================================*/
+
+#banner{
+
+    animation:bannerFade 1.2s ease;
+
+}
+
+/*==========================================*/
+
+@keyframes bannerFade{
+
+from{
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/*==========================================*/
+
+#banner::before{
+
+animation:glowBannerLeft 10s ease-in-out infinite;
+
+}
+
+#banner::after{
+
+animation:glowBannerRight 12s ease-in-out infinite;
+
+}
+/*==========================================*/
+
+@keyframes glowBannerLeft{
+
+0%{
+
+transform:translate(0,0);
+
+}
+
+50%{
+
+transform:translate(35px,-25px);
+
+}
+
+100%{
+
+transform:translate(0,0);
+
+}
+
+}
+
+@keyframes glowBannerRight{
+
+0%{
+
+transform:translate(0,0);
+
+}
+
+50%{
+
+transform:translate(-35px,20px);
+
+}
+
+100%{
+
+transform:translate(0,0);
+
+}
+
+}
+
+/*==================================================
+            DESTAQUE
+==================================================*/
+
+.titulo-destaque{
+
+    animation:aparecerTitulo 1s ease;
+
+}
+
+@keyframes aparecerTitulo{
+
+from{
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/*==============================================*/
+
+.btn-ver-todos{
+
+animation:botaoEntrada 1.2s ease;
+
+}
+
+@keyframes botaoEntrada{
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}

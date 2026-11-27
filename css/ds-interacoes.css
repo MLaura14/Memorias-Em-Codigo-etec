@@ -1,0 +1,237 @@
+
+/* ==========================================
+   DS — IDENTIDADE ROXA DOS CARDS
+   ========================================== */
+
+/* BRILHO SUAVE NO INÍCIO DA SEÇÃO */
+
+#ds::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(760px, 90%);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(196, 154, 255, 0.75),
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* CARDS DS — AMEIXA, VIOLETA, ROXO E LAVANDA */
+
+#ds #cards-ds .card {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+        145deg,
+        #180d2b 0%,
+        #29123f 38%,
+        #3d185d 72%,
+        #54217d 100%
+    );
+    border: 1px solid rgba(192, 132, 252, 0.24);
+    box-shadow: 0 12px 32px rgba(9, 5, 18, 0.18);
+}
+
+/* REFLEXO COLORIDO NO HOVER */
+
+#ds #cards-ds .card:hover {
+    border-color: rgba(216, 180, 254, 0.78);
+    box-shadow:
+        0 18px 42px rgba(9, 5, 18, 0.3),
+        0 0 25px rgba(139, 92, 246, 0.2);
+}
+
+/* HALO ROXO DO CARD */
+
+#ds #cards-ds .card::after {
+    background: radial-gradient(
+        circle,
+        rgba(192, 132, 252, 0.8) 0%,
+        rgba(124, 58, 237, 0.35) 42%,
+        transparent 72%
+    );
+}
+
+/* TAGS DS */
+
+#ds #cards-ds .tags span {
+    background: rgba(168, 85, 247, 0.14);
+    color: #ead7ff;
+    border-color: rgba(192, 132, 252, 0.3);
+}
+
+/* FOCO DE TECLADO */
+
+#ds #cards-ds .card:focus-visible,
+#ds button:focus-visible,
+#ds input:focus-visible,
+#ds select:focus-visible {
+    outline: 2px solid #d8b4fe;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   FUNDO DS — ROXO COM PROFUNDIDADE
+   ========================================== */
+
+#ds {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 18%,
+            rgba(113, 64, 166, 0.30),
+            transparent 43%
+        ),
+        radial-gradient(
+            ellipse at 88% 42%,
+            rgba(105, 75, 190, 0.20),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 48% 100%,
+            rgba(139, 92, 246, 0.16),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #241633 0%,
+            #21162f 48%,
+            #19152d 100%
+        );
+}
+
+/* ==========================================
+   FILTROS — GLASS + NEON VIOLETA
+   ========================================== */
+
+#ds .ds-filtros {
+    position: relative;
+    border: 1px solid rgba(174, 126, 235, 0.22);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(89, 54, 125, 0.20),
+        rgba(35, 25, 52, 0.58)
+    );
+
+    box-shadow: 0 8px 30px rgba(8, 4, 18, 0.14);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+#ds .ds-filtros:hover,
+#ds .ds-filtros:focus-within {
+    border-color: rgba(190, 145, 255, 0.58);
+
+    background: linear-gradient(
+        135deg,
+        rgba(108, 65, 151, 0.27),
+        rgba(42, 29, 65, 0.72)
+    );
+
+    box-shadow:
+        0 0 0 1px rgba(161, 105, 230, 0.08),
+        0 0 26px rgba(135, 78, 205, 0.15);
+}
+
+/* Campos de filtro */
+
+#ds .ds-filtros input,
+#ds .ds-filtros select,
+#ds .ds-filtros button {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+#ds .ds-filtros input:hover,
+#ds .ds-filtros select:hover {
+    border-color: rgba(190, 145, 255, 0.65);
+}
+
+#ds .ds-filtros input:focus,
+#ds .ds-filtros select:focus {
+    outline: none;
+    border-color: #b78aff;
+    box-shadow: 0 0 0 3px rgba(163, 104, 238, 0.16);
+}
+
+#ds .ds-filtros button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(143, 83, 218, 0.24);
+}
+
+
+/* ==========================================
+   LOGO INTERATIVA
+   ========================================== */
+
+#ds .topo-curso img {
+    transition:
+        transform 0.35s ease,
+        filter 0.35s ease;
+}
+
+#ds .topo-curso img:hover {
+    transform: translateY(-3px) scale(1.04);
+    filter:
+        drop-shadow(0 0 8px rgba(177, 119, 255, 0.50))
+        drop-shadow(0 0 20px rgba(117, 77, 210, 0.24));
+}
+
+/* ==========================================
+   TÍTULOS COM ENTRADA SUAVE
+   ========================================== */
+
+#ds .topo-curso h1,
+#ds .topo-curso h2,
+#ds .ds-galeria-cabecalho h2 {
+    animation: tituloDS 0.75s ease both;
+}
+
+@keyframes tituloDS {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Acessibilidade: respeita quem prefere menos movimento */
+
+@media (prefers-reduced-motion: reduce) {
+    #ds .topo-curso h1,
+    #ds .topo-curso h2,
+    #ds .ds-galeria-cabecalho h2 {
+        animation: none;
+    }
+
+    #ds .topo-curso img,
+    #ds .ds-filtros,
+    #ds .ds-filtros input,
+    #ds .ds-filtros select,
+    #ds .ds-filtros button {
+        transition: none;
+    }
+}

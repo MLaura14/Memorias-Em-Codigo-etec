@@ -1,0 +1,621 @@
+
+/* ==================================================
+   CARDS — MEMÓRIAS EM CÓDIGO
+   Neon vivo • Gradientes • Movimento • Glassmorphism
+================================================== */
+
+.card {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    height: 445px;
+
+    overflow: hidden;
+    border-radius: 25px;
+
+    /* A cor já existe antes do hover */
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(151, 91, 255, 0.30),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(67, 105, 255, 0.23),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(47, 32, 82, 0.96),
+            rgba(23, 24, 52, 0.97) 55%,
+            rgba(20, 29, 65, 0.97)
+        );
+
+    border: 1px solid rgba(167, 139, 250, 0.36);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.22),
+        0 0 18px rgba(117, 83, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+    cursor: pointer;
+
+    opacity: 0;
+    translate: 0 28px;
+
+    transition:
+        translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        scale 0.4s ease,
+        rotate 0.4s ease,
+        border-color 0.35s ease,
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+}
+
+/* ==================================================
+   AURA COLORIDA ANIMADA
+================================================== */
+
+.card::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+    inset: -2px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        125deg,
+        #a855f7,
+        #7057ff,
+        #438cff,
+        #8b5cf6,
+        #a855f7
+    );
+
+    background-size: 300% 300%;
+
+    opacity: 0.36;
+
+    animation: auraCard 8s ease infinite;
+
+    transition:
+        opacity 0.4s ease,
+        filter 0.4s ease;
+
+    pointer-events: none;
+}
+
+/* Brilho que se movimenta por cima do card */
+
+.card::after {
+    content: "";
+
+    position: absolute;
+    z-index: 4;
+    top: -30%;
+    left: -100%;
+
+    width: 65%;
+    height: 160%;
+
+    background: linear-gradient(
+        110deg,
+        transparent 5%,
+        rgba(255, 255, 255, 0.03) 30%,
+        rgba(196, 181, 253, 0.25) 50%,
+        rgba(125, 180, 255, 0.13) 58%,
+        transparent 80%
+    );
+
+    transform: skewX(-22deg);
+
+    transition: left 0.75s ease;
+
+    pointer-events: none;
+}
+
+/* ==================================================
+   IMAGEM — SEM MOLDURA INTERNA
+================================================== */
+
+.imagem-card {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 100%;
+    height: 195px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border: none;
+    border-radius: 0;
+
+    background: rgba(20, 19, 48, 0.6);
+}
+
+/* Degradê que integra a imagem ao conteúdo */
+
+.imagem-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background: linear-gradient(
+        180deg,
+        transparent 45%,
+        rgba(25, 20, 54, 0.28) 72%,
+        rgba(25, 20, 54, 0.95) 100%
+    );
+
+    pointer-events: none;
+}
+
+.imagem-card img,
+.card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 0;
+
+    transition:
+        transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 0.45s ease;
+}
+
+.imagem-card img {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================================================
+   LINHA LUMINOSA ENTRE IMAGEM E CONTEÚDO
+================================================== */
+
+.conteudo-card {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    padding: 20px 23px 21px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(33, 25, 65, 0.35),
+        rgba(17, 20, 46, 0.48)
+    );
+}
+
+.conteudo-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 23px;
+    right: 23px;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(192, 132, 252, 0.85),
+        rgba(96, 165, 250, 0.85),
+        transparent
+    );
+
+    opacity: 0.7;
+}
+
+/* ==================================================
+   TAGS
+================================================== */
+
+.tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 13px;
+}
+
+.tags span {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+    padding: 6px 11px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        115deg,
+        rgba(168, 85, 247, 0.25),
+        rgba(79, 109, 255, 0.24)
+    );
+
+    border: 1px solid rgba(179, 153, 255, 0.42);
+
+    color: #e6ddff;
+
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+
+    box-shadow:
+        0 0 12px rgba(139, 92, 246, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease;
+}
+
+/* ==================================================
+   TÍTULO
+================================================== */
+
+.conteudo-card h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+
+    margin: 0 0 10px;
+
+    color: #ffffff;
+
+    font-size: 1.23rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.35px;
+
+    transition:
+        color 0.35s ease,
+        text-shadow 0.35s ease,
+        transform 0.35s ease;
+}
+
+/* ==================================================
+   DESCRIÇÃO
+================================================== */
+
+.conteudo-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    overflow: hidden;
+
+    min-height: 0;
+    margin: 0;
+
+    color: #d0d1e8;
+
+    font-size: 0.9rem;
+    line-height: 1.65;
+
+    transition: color 0.35s ease;
+}
+
+/* ==================================================
+   CRIADORES / AUTORES
+================================================== */
+
+.autor {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: auto;
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(196, 181, 253, 0.19);
+
+    color: #c5c8e2;
+
+    font-size: 0.84rem;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        border-color 0.35s ease,
+        color 0.35s ease;
+}
+
+.autor i {
+    flex-shrink: 0;
+
+    color: #c4a7ff;
+
+    filter: drop-shadow(
+        0 0 8px rgba(167, 139, 250, 0.55)
+    );
+
+    transition:
+        color 0.35s ease,
+        filter 0.35s ease,
+        transform 0.35s ease;
+}
+
+/* ==================================================
+   HOVER — O CARD MUDA DE PERSONALIDADE
+================================================== */
+
+.card:hover {
+    translate: 0 -11px;
+    scale: 1.025;
+    rotate: -0.35deg;
+
+    border-color: rgba(196, 181, 253, 0.85);
+
+    background:
+        radial-gradient(
+            ellipse at 5% 0%,
+            rgba(168, 85, 247, 0.40),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(56, 130, 255, 0.36),
+            transparent 58%
+        ),
+        linear-gradient(
+            140deg,
+            rgba(63, 37, 112, 0.99),
+            rgba(31, 31, 76, 0.99) 55%,
+            rgba(24, 43, 91, 0.99)
+        );
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.38),
+        0 0 24px rgba(168, 85, 247, 0.25),
+        0 0 55px rgba(82, 109, 255, 0.19),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.card:hover::before {
+    opacity: 0.95;
+    filter: blur(9px);
+}
+
+.card:hover::after {
+    left: 150%;
+}
+
+.card:hover .imagem-card img {
+    transform: scale(1.09);
+    filter: saturate(1.28) brightness(1.08);
+}
+
+.card:hover .conteudo-card h3 {
+    color: #e9ddff;
+
+    text-shadow:
+        0 0 12px rgba(192, 132, 252, 0.45),
+        0 0 28px rgba(114, 131, 255, 0.18);
+
+    transform: translateX(3px);
+}
+
+.card:hover .tags span {
+    background: linear-gradient(
+        115deg,
+        rgba(168, 85, 247, 0.36),
+        rgba(79, 109, 255, 0.34)
+    );
+
+    border-color: rgba(205, 190, 255, 0.62);
+    color: #ffffff;
+}
+
+.card:hover .conteudo-card p {
+    color: #f0edff;
+}
+
+.card:hover .autor {
+    color: #eee9ff;
+    border-color: rgba(192, 132, 252, 0.35);
+}
+
+.card:hover .autor i {
+    color: #d8c2ff;
+
+    filter: drop-shadow(
+        0 0 11px rgba(167, 139, 250, 0.8)
+    );
+
+    transform: scale(1.12);
+}
+
+/* ==================================================
+   GRADE DOS PROJETOS
+================================================== */
+
+.cards-destaque {
+    position: relative;
+
+    width: 100%;
+    overflow: hidden;
+
+    transition: opacity 0.4s ease;
+}
+
+#cards-container {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 290px), 1fr)
+    );
+
+    align-items: stretch;
+    gap: 30px;
+
+    width: 100%;
+
+    /* Espaço para o movimento dos cards */
+    padding: 12px 5px 25px;
+}
+
+/* ==================================================
+   ANIMAÇÃO DE ENTRADA
+================================================== */
+
+.card.aparecer {
+    animation: cardEntrada 0.7s ease forwards;
+}
+
+@keyframes cardEntrada {
+    from {
+        opacity: 0;
+        translate: 0 28px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Gradiente em movimento */
+
+@keyframes auraCard {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ==================================================
+   BOTÃO VER TODOS
+================================================== */
+
+.btn-ver-todos i {
+    transition: transform 0.4s ease;
+}
+
+.btn-ver-todos.aberto i {
+    transform: rotate(180deg);
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 1000px) {
+    #cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .card {
+        height: 445px;
+    }
+}
+
+@media (max-width: 700px) {
+    #cards-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding-inline: 3px;
+    }
+
+    .card {
+        height: auto;
+        min-height: 420px;
+    }
+
+    .imagem-card {
+        height: 210px;
+    }
+
+    .conteudo-card {
+        min-height: 210px;
+        padding: 20px;
+    }
+
+    .card:hover {
+        translate: 0 -5px;
+        scale: 1.01;
+        rotate: 0deg;
+    }
+}
+
+@media (max-width: 400px) {
+    .card {
+        border-radius: 20px;
+    }
+
+    .imagem-card {
+        height: 180px;
+    }
+
+    .conteudo-card {
+        padding: 18px;
+    }
+
+    .conteudo-card h3 {
+        font-size: 1.12rem;
+    }
+
+    .conteudo-card p {
+        font-size: 0.86rem;
+    }
+}
+
+/* ==================================================
+   ACESSIBILIDADE
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card::before,
+    .card::after {
+        animation: none;
+        transition: none;
+    }
+
+    .card:hover {
+        translate: 0 0;
+        scale: 1;
+        rotate: 0deg;
+    }
+}

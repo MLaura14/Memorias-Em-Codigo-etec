@@ -1,0 +1,1213 @@
+            
+/* =====================================================
+   MEMÓRIAS EM CÓDIGO
+   INFORMÁTICA PARA INTERNET — IDENTIDADE AZUL
+   ===================================================== */
+
+
+#ii {
+    --ds-roxo: #3b82f6;
+    --ds-roxo-claro: #bfdbfe;
+    --ds-lilas: #93c5fd;
+    --ds-azul: #60a5fa;
+    --ds-ciano: #67e8f9;
+
+    --ds-fundo: #101f38;
+    --ds-painel: rgba(42, 25, 64, 0.82);
+    --ds-borda: rgba(147, 197, 253, 0.26);
+    --ds-brilho: rgba(59, 130, 246, 0.30);
+    --ds-texto: #f0f7ff;
+    --ds-texto-suave: #c6b6d9;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 100px 8% 110px;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 12%,
+            rgba(59, 130, 246, 0.35),
+            transparent 43%
+        ),
+        radial-gradient(
+            ellipse at 88% 35%,
+            rgba(14, 165, 233, 0.25),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 48% 100%,
+            rgba(37, 99, 235, 0.16),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #142847 0%,
+            #10233f 48%,
+            #0c1b32 100%
+        );
+
+    color: var(--ds-texto);
+}
+
+
+/* Textura decorativa de fundo */
+
+
+#ii::before,
+#ii::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(65px);
+}
+
+#ii::before {
+    width: 420px;
+    height: 420px;
+    top: 100px;
+    left: -250px;
+    background: rgba(59, 130, 246, 0.14);
+    border: none;
+    box-shadow: none;
+}
+
+#ii::after {
+    width: 380px;
+    height: 380px;
+    right: -220px;
+    bottom: 80px;
+    background: rgba(14, 165, 233, 0.12);
+    border: none;
+    box-shadow: none;
+}
+
+/* =====================================================
+   CABEÇALHO DO CURSO
+   ===================================================== */
+
+#ii .topo-curso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 38px;
+}
+
+#ii .curso-info {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    min-width: 0;
+}
+
+#ii .logo-curso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    padding: 13px;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 30px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(59, 130, 246, 0.16),
+            rgba(14, 165, 233, 0.08)
+        );
+    box-shadow:
+        0 0 35px rgba(59, 130, 246, 0.14),
+        inset 0 0 22px rgba(147, 197, 253, 0.06);
+}
+
+/* Espaço da logo reservado enquanto a imagem não existe */
+
+#ii .logo-curso[src="arquivos/logo-ii.png"] {
+    color: transparent;
+}
+
+#ii .curso-info h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(1.8rem, 3.2vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    text-shadow: 0 0 32px rgba(59, 130, 246, 0.25);
+}
+
+#ii .curso-info h2 span {
+    color: var(--ds-roxo-claro);
+}
+
+#ii .curso-info p {
+    max-width: 670px;
+    margin: 0;
+    color: var(--ds-texto-suave);
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+/* Selo do curso */
+
+#ii .ds-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+    padding: 8px 13px;
+    border: 1px solid var(--ds-borda);
+    border-radius: 50px;
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--ds-roxo-claro);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+#ii .ds-selo i {
+    color: var(--ds-ciano);
+    font-size: 0.8rem;
+}
+
+/* =====================================================
+   INDICADORES
+   ===================================================== */
+
+#ii .ds-estatisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin: 42px 0 50px;
+}
+
+#ii .ds-stat {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+    padding: 23px;
+    overflow: hidden;
+    border: 1px solid var(--ds-borda);
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 40, 71, 0.72),
+            rgba(9, 22, 41, 0.70)
+        );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#ii .ds-stat::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    bottom: -38px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--ds-brilho);
+    filter: blur(28px);
+    pointer-events: none;
+}
+
+#ii .ds-stat:hover {
+    transform: translateY(-5px);
+    border-color: rgba(147, 197, 253, 0.5);
+    box-shadow: 0 14px 35px rgba(10, 4, 20, 0.24);
+}
+
+#ii .ds-stat-icone {
+    display: grid;
+    place-items: center;
+    flex: 0 0 49px;
+    width: 49px;
+    height: 49px;
+    border: 1px solid rgba(147, 197, 253, 0.23);
+    border-radius: 15px;
+    background: rgba(59, 130, 246, 0.13);
+    color: var(--ds-roxo-claro);
+    font-size: 1.2rem;
+}
+
+#ii .ds-stat strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+#ii .ds-stat span {
+    display: block;
+    color: var(--ds-texto-suave);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   TÍTULO DA GALERIA
+   ===================================================== */
+
+#ii .ds-galeria-cabecalho {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 26px;
+}
+
+#ii .ds-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--ds-lilas);
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+#ii .ds-galeria-cabecalho h3 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+#ii .ds-galeria-cabecalho p {
+    max-width: 520px;
+    margin: 10px 0 0;
+    color: var(--ds-texto-suave);
+    font-size: 0.91rem;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   FILTRO PRINCIPAL — ANOS
+   ===================================================== */
+
+#ii .ds-filtros {
+    margin-bottom: 27px;
+    padding: 24px;
+    border: 1px solid var(--ds-borda);
+    border-radius: 23px;
+    background: rgba(12, 29, 52, 0.68);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(16px);
+}
+
+#ii .ds-filtros-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+#ii .ds-filtros-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #eff6ff;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+#ii .ds-filtros-titulo i {
+    color: var(--ds-roxo-claro);
+}
+
+#ii .ds-filtros-ajuda {
+    color: #9db3ce;
+    font-size: 0.77rem;
+}
+
+#ii .ds-anos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#ii .ds-ano-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 11px 18px;
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #bfd4ee;
+    font: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+#ii .ds-ano-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(147, 197, 253, 0.65);
+    background: rgba(59, 130, 246, 0.1);
+    color: #fff;
+}
+
+#ii .ds-ano-btn.ativo {
+    border-color: transparent;
+    background: linear-gradient(115deg, #2563eb, #1d4ed8 60%, #0ea5e9);
+    color: #fff;
+    box-shadow:
+        0 7px 22px rgba(29, 78, 216, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#ii .ds-ano-btn .ds-ano-contagem {
+    display: inline-grid;
+    place-items: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.10);
+    font-size: 0.7rem;
+}
+
+#ii .ds-ano-btn.ativo .ds-ano-contagem {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* =====================================================
+   FILTROS SECUNDÁRIOS
+   ===================================================== */
+
+#ii .ds-filtros-secundarios {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 250px) auto;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 21px;
+    border-top: 1px solid rgba(147, 197, 253, 0.12);
+}
+
+#ii .ds-busca {
+    position: relative;
+    min-width: 0;
+}
+
+#ii .ds-busca > i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    color: #93bce8;
+    font-size: 0.9rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+#ii .ds-busca input,
+#ii .ds-categoria-select {
+    width: 100%;
+    min-height: 47px;
+    border: 1px solid rgba(147, 197, 253, 0.20);
+    border-radius: 13px;
+    outline: none;
+    background: rgba(5, 16, 31, 0.50);
+    color: #f8f0ff;
+    font: inherit;
+    font-size: 0.83rem;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#ii .ds-busca input {
+    padding: 12px 15px 12px 43px;
+}
+
+#ii .ds-busca input::placeholder {
+    color: #829bb9;
+}
+
+#ii .ds-busca input:focus,
+#ii .ds-categoria-select:focus {
+    border-color: var(--ds-roxo);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+#ii .ds-categoria-select {
+    padding: 12px 13px;
+    cursor: pointer;
+}
+
+#ii .ds-categoria-select option {
+    background: #10233f;
+    color: #fff;
+}
+
+#ii .ds-limpar-filtros {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 47px;
+    padding: 11px 15px;
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    border-radius: 13px;
+    background: rgba(59, 130, 246, 0.07);
+    color: #bfdbfe;
+    font: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#ii .ds-limpar-filtros:hover {
+    border-color: rgba(147, 197, 253, 0.55);
+    background: rgba(59, 130, 246, 0.16);
+    color: #fff;
+}
+
+/* Resultado da filtragem */
+
+#ii .ds-resultados-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 24px 0 18px;
+    color: var(--ds-texto-suave);
+    font-size: 0.82rem;
+}
+
+#ii .ds-resultados-info strong {
+    color: #dbeafe;
+    font-weight: 800;
+}
+
+#ii .ds-indicador-ativo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #93c5fd;
+}
+
+#ii .ds-indicador-ativo::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #93c5fd;
+    box-shadow: 0 0 12px rgba(147, 197, 253, 0.75);
+}
+
+/* =====================================================
+   GALERIA DE CARDS
+   Mantém o padrão dos cards atuais
+   ===================================================== */
+
+#ii #cards-ds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 27px;
+    min-height: 100px;
+}
+
+/* Cores específicas de Informática para Internet: não altera os cards gerais */
+
+#ii #cards-ds .card {
+    position: relative;
+    min-width: 0;
+    border-color: rgba(147, 197, 253, 0.23);
+    background:
+        linear-gradient(
+            155deg,
+            rgba(16, 35, 63, 0.97),
+            rgba(7, 20, 38, 0.98)
+        );
+    box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+#ii #cards-ds .card::before {
+    background: linear-gradient(
+        120deg,
+        rgba(59, 130, 246, 0.8),
+        rgba(96, 165, 250, 0.7),
+        rgba(147, 197, 253, 0.8)
+    );
+}
+
+#ii #cards-ds .card::after {
+    background: radial-gradient(
+        circle,
+        rgba(59, 130, 246, 0.19),
+        transparent 70%
+    );
+}
+
+#ii #cards-ds .card:hover {
+    border-color: rgba(147, 197, 253, 0.55);
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.28),
+        0 0 27px rgba(59, 130, 246, 0.10);
+}
+
+#ii #cards-ds .imagem-card {
+    overflow: hidden;
+    background: #10233f;
+}
+
+#ii #cards-ds .imagem-card img {
+    transition: transform 0.6s ease;
+}
+
+#ii #cards-ds .card:hover .imagem-card img {
+    transform: scale(1.045);
+}
+
+#ii #cards-ds .tags span {
+    border: 1px solid rgba(147, 197, 253, 0.19);
+    background: rgba(59, 130, 246, 0.12);
+    color: #dbeafe;
+}
+
+#ii #cards-ds .conteudo-card h3 {
+    color: #fff;
+}
+
+#ii #cards-ds .conteudo-card p {
+    color: #b4c8e0;
+}
+
+#ii #cards-ds .autor {
+    color: #93c5fd;
+}
+
+#ii #cards-ds .autor i {
+    color: #93c5fd;
+}
+
+/* =====================================================
+   ESTADOS VAZIOS
+   ===================================================== */
+
+#ii .ds-vazio {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 35px 24px;
+    border: 1px dashed rgba(147, 197, 253, 0.28);
+    border-radius: 22px;
+    background: rgba(12, 29, 52, 0.45);
+    text-align: center;
+}
+
+#ii .ds-vazio-icone {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 19px;
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    border-radius: 20px;
+    background: rgba(59, 130, 246, 0.10);
+    color: #bfdbfe;
+    font-size: 1.45rem;
+}
+
+#ii .ds-vazio h4 {
+    margin: 0 0 9px;
+    color: #eff6ff;
+    font-size: 1.15rem;
+}
+
+#ii .ds-vazio p {
+    max-width: 400px;
+    margin: 0;
+    color: #9db3ce;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   RODAPÉ DA SEÇÃO
+   ===================================================== */
+
+#ii .rodape-curso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(147, 197, 253, 0.15);
+}
+
+#ii .contador {
+    color: var(--ds-texto-suave);
+    font-size: 0.87rem;
+}
+
+#ii .contador #contadorDS {
+    color: #dbeafe;
+    font-weight: 800;
+}
+
+#ii .btn-ver-ds {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 13px 20px;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    border-radius: 13px;
+    background: linear-gradient(
+        115deg,
+        rgba(147, 51, 234, 0.19),
+        rgba(79, 70, 229, 0.12)
+    );
+    color: #dbeafe;
+    font: inherit;
+    font-size: 0.83rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#ii .btn-ver-ds:hover {
+    transform: translateY(-2px);
+    border-color: rgba(147, 197, 253, 0.65);
+    box-shadow: 0 8px 25px rgba(29, 78, 216, 0.16);
+}
+
+#ii .btn-ver-ds i {
+    transition: transform 0.25s ease;
+}
+
+#ii .btn-ver-ds.aberto i {
+    transform: rotate(180deg);
+}
+
+/* =====================================================
+   MODAL — TEMA INFORMÁTICA PARA INTERNET
+   A classe modal-ds será aplicada pelo JavaScript
+   ===================================================== */
+
+#modal .modal-box.modal-ds {
+    border-color: rgba(147, 197, 253, 0.45);
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(29, 78, 216, 0.17),
+            transparent 45%
+        ),
+        linear-gradient(145deg, #10233f, #091629 70%);
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.52),
+        0 0 45px rgba(59, 130, 246, 0.14);
+}
+
+#modal .modal-box.modal-ds::before {
+    background: linear-gradient(
+        120deg,
+        #3b82f6,
+        #60a5fa,
+        #bfdbfe,
+        #3b82f6
+    );
+}
+
+#modal .modal-box.modal-ds .fechar-modal {
+    border-color: rgba(147, 197, 253, 0.3);
+    background: rgba(59, 130, 246, 0.12);
+    color: #dbeafe;
+}
+
+#modal .modal-box.modal-ds .fechar-modal:hover {
+    background: rgba(59, 130, 246, 0.28);
+    color: #fff;
+}
+
+#modal .modal-box.modal-ds .modal-tags span {
+    border-color: rgba(147, 197, 253, 0.22);
+    background: rgba(59, 130, 246, 0.12);
+    color: #dbeafe;
+}
+
+#modal .modal-box.modal-ds #modal-titulo {
+    color: #eff6ff;
+    text-shadow: 0 0 25px rgba(59, 130, 246, 0.15);
+}
+
+#modal .modal-box.modal-ds .modal-autor i {
+    color: #93c5fd;
+}
+
+#modal .modal-box.modal-ds .btn-modal {
+    border-color: rgba(147, 197, 253, 0.28);
+    background: linear-gradient(115deg, #2563eb, #1d4ed8, #0ea5e9);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(29, 78, 216, 0.20);
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 1100px) {
+    #ii {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    #ii #cards-ds {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    #ii .ds-filtros-secundarios {
+        grid-template-columns: minmax(0, 1fr) minmax(170px, 220px);
+    }
+
+    #ii .ds-limpar-filtros {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 768px) {
+    #ii {
+        padding: 72px 5% 80px;
+    }
+
+    #ii .topo-curso {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    #ii .curso-info {
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    #ii .logo-curso {
+        flex-basis: 78px;
+        width: 78px;
+        height: 78px;
+        padding: 9px;
+        border-radius: 21px;
+    }
+
+    #ii .curso-info h2 {
+        font-size: clamp(1.55rem, 5.5vw, 2.2rem);
+        letter-spacing: -0.8px;
+    }
+
+    #ii .curso-info p {
+        font-size: 0.88rem;
+    }
+
+    #ii .ds-estatisticas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 30px 0 38px;
+    }
+
+    #ii .ds-stat {
+        padding: 18px;
+    }
+
+    #ii .ds-stat strong {
+        font-size: 1.65rem;
+    }
+
+    #ii .ds-galeria-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #ii .ds-filtros {
+        padding: 18px;
+        border-radius: 19px;
+    }
+
+    #ii .ds-filtros-topo {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    #ii .ds-anos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #ii .ds-ano-btn {
+        width: 100%;
+        padding: 10px 9px;
+    }
+
+    #ii .ds-filtros-secundarios {
+        grid-template-columns: 1fr;
+    }
+
+    #ii .ds-limpar-filtros {
+        grid-column: auto;
+        justify-self: stretch;
+    }
+
+    #ii #cards-ds {
+        grid-template-columns: 1fr;
+        gap: 21px;
+    }
+
+    #ii .ds-resultados-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #ii .rodape-curso {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #ii .btn-ver-ds {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    #ii {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    #ii .curso-info {
+        gap: 13px;
+    }
+
+    #ii .logo-curso {
+        flex-basis: 62px;
+        width: 62px;
+        height: 62px;
+        padding: 7px;
+        border-radius: 17px;
+    }
+
+    #ii .curso-info h2 {
+        font-size: 1.45rem;
+    }
+
+    #ii .ds-selo {
+        padding: 7px 10px;
+        font-size: 0.62rem;
+        letter-spacing: 1.2px;
+    }
+
+    #ii .ds-filtros {
+        padding: 15px;
+    }
+
+    #ii .ds-ano-btn {
+        gap: 5px;
+        font-size: 0.76rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ii *,
+    #ii *::before,
+    #ii *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Reserva visual da logo enquanto a imagem não existe */
+
+#ii .ii-logo-reservada {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: #bfdbfe;
+    font-size: 2.3rem;
+}
+
+#ii .ii-logo-reservada img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#ii .ii-logo-reservada > i {
+    position: absolute;
+    z-index: 0;
+    color: #bfdbfe;
+    text-shadow: 0 0 24px rgba(59, 130, 246, 0.7);
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   INFORMÁTICA PARA INTERNET
+   IDENTIDADE AZUL — HARMONIA COM DESTAQUES
+================================================== */
+
+#ii {
+    --ds-roxo: #526dff;
+    --ds-roxo-claro: #a5b4fc;
+    --ds-lilas: #8da5ff;
+    --ds-azul: #4c73ff;
+    --ds-ciano: #67b9e8;
+
+    --ds-fundo: #101629;
+    --ds-painel: rgba(19, 29, 52, 0.88);
+    --ds-borda: rgba(114, 131, 255, 0.22);
+    --ds-brilho: rgba(82, 109, 255, 0.20);
+
+    --ds-texto: #f1f3ff;
+    --ds-texto-suave: #c1c5d8;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 15%,
+            rgba(67, 76, 150, 0.32),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 90% 75%,
+            rgba(76, 115, 255, 0.20),
+            transparent 38%
+        ),
+        linear-gradient(
+            180deg,
+            #172039 0%,
+            #111a30 48%,
+            #0b1222 100%
+        );
+}
+
+/* ==================================================
+   ILUMINAÇÃO DECORATIVA
+================================================== */
+
+#ii::before {
+    background: #526dff;
+    opacity: 0.14;
+}
+
+#ii::after {
+    background: #4168d9;
+    opacity: 0.13;
+}
+
+/* ==================================================
+   PAINÉIS E ESTATÍSTICAS
+================================================== */
+
+#ii .ds-stat {
+    background: linear-gradient(
+        145deg,
+        rgba(38, 49, 82, 0.95),
+        rgba(17, 27, 48, 0.98)
+    );
+
+    border-color: rgba(114, 131, 255, 0.20);
+}
+
+#ii .ds-filtros {
+    background: linear-gradient(
+        135deg,
+        rgba(28, 39, 68, 0.90),
+        rgba(15, 25, 45, 0.94)
+    );
+
+    border-color: rgba(114, 131, 255, 0.22);
+}
+
+/* ==================================================
+   CARDS DOS PROJETOS
+================================================== */
+
+#ii #cards-ds .card {
+    background: linear-gradient(
+        145deg,
+        #1c2945 0%,
+        #141f38 55%,
+        #0e182d 100%
+    );
+
+    border-color: rgba(114, 131, 255, 0.20);
+}
+
+#ii #cards-ds .card:hover {
+    border-color: rgba(114, 131, 255, 0.58);
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(82, 109, 255, 0.16);
+}
+
+#ii #cards-ds .card::before {
+    background: linear-gradient(
+        120deg,
+        #526dff,
+        #7283ff,
+        #67b9e8
+    );
+}
+
+#ii #cards-ds .card::after {
+    background: radial-gradient(
+        circle,
+        rgba(82, 109, 255, 0.18),
+        transparent 70%
+    );
+}
+
+/* ==================================================
+   TÍTULOS E DESTAQUES
+================================================== */
+
+#ii .curso-info h2 span {
+    color: #a5b4fc;
+}
+
+#ii .ds-selo {
+    background: rgba(82, 109, 255, 0.12);
+    color: #b5c1ff;
+    border-color: rgba(114, 131, 255, 0.25);
+}
+
+#ii .ds-indicador-ativo {
+    color: #8da5ff;
+}
+
+/* ==================================================
+   BOTÕES
+================================================== */
+
+#ii .ds-ano-btn.ativo {
+    background: linear-gradient(
+        115deg,
+        #526dff,
+        #465bd4 65%,
+        #347fae
+    );
+
+    color: #fff;
+}
+
+#ii .ds-limpar-filtros {
+    background: rgba(82, 109, 255, 0.13);
+    color: #b5c1ff;
+    border-color: rgba(114, 131, 255, 0.25);
+}
+
+#ii .btn-ver-ds {
+    background: linear-gradient(
+        115deg,
+        rgba(82, 109, 255, 0.20),
+        rgba(52, 127, 174, 0.16)
+    );
+
+    color: #dce4ff;
+    border-color: rgba(114, 131, 255, 0.28);
+}
+
+#ii .btn-ver-ds:hover {
+    background: linear-gradient(
+        115deg,
+        rgba(82, 109, 255, 0.34),
+        rgba(52, 127, 174, 0.28)
+    );
+}
+
+/* ==================================================
+   TAGS DOS PROJETOS
+================================================== */
+
+#ii #cards-ds .tags span {
+    background: rgba(82, 109, 255, 0.13);
+    color: #b5c7ff;
+    border-color: rgba(114, 131, 255, 0.22);
+}
+
+/* ==================================================
+   FOCO DOS CAMPOS
+================================================== */
+
+#ii .ds-filtros input:focus,
+#ii .ds-filtros select:focus {
+    border-color: #7283ff;
+
+    box-shadow:
+        0 0 0 3px rgba(82, 109, 255, 0.15),
+        0 0 18px rgba(82, 109, 255, 0.12);
+}
+
+/* ==================================================
+   SELO E DETALHES
+================================================== */
+
+#ii .logo-curso img {
+    filter: drop-shadow(
+        0 0 12px rgba(82, 109, 255, 0.20)
+    );
+}
+
+#ii .logo-curso img:hover {
+    filter: drop-shadow(
+        0 0 18px rgba(114, 131, 255, 0.38)
+    );
+}
+
+/* ==================================================
+   TRANSIÇÃO INFERIOR
+================================================== */
+
+#ii {
+    position: relative;
+}
+
+#ii .topo-curso {
+    position: relative;
+}
